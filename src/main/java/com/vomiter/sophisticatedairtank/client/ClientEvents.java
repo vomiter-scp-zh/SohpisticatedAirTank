@@ -1,6 +1,5 @@
 package com.vomiter.sophisticatedairtank.client;
 
-import com.vomiter.sophisticatedairtank.SophisticatedAirTank;
 import com.vomiter.sophisticatedairtank.common.upgrade.PressurizedAirUpgradeContainer;
 import com.vomiter.sophisticatedairtank.network.ModNetwork;
 import com.vomiter.sophisticatedairtank.registry.ModBlockEntities;
@@ -69,7 +68,6 @@ public final class ClientEvents {
                                 IBackpackWrapper wrapper = BackpackWrapper.fromStack(backpack);
 
                                 wrapper.getContentsUuid().ifPresent(uuid -> {
-                                    SophisticatedAirTank.LOGGER.info("UUID = {}", uuid);
                                     PacketDistributor.sendToServer(
                                             new ModNetwork.SATSyncRequest(uuid)
                                     );
